@@ -4,7 +4,6 @@
  */
 
 import React, { useState, useEffect } from "react";
-import { useSuspenseQuery } from "@tanstack/react-query";
 import {
   useReactTable,
   getCoreRowModel,
@@ -93,7 +92,17 @@ function Table({ columns, data }: TableProps) {
   );
 }
 
-export const ActivityTable = () => {
+interface ActivityTableProps {
+  data?: { data: Release[] };
+  dataUpdatedAt: number;
+  isLoading: boolean;
+}
+
+export const ActivityTable = ({
+  data,
+  dataUpdatedAt,
+  isLoading,
+}: ActivityTableProps) => {
   const columns = React.useMemo<ColumnDef<Release>[]>(() => [
     {
       header: "Age",
@@ -116,8 +125,6 @@ export const ActivityTable = () => {
       cell: IndexerCell,
     }
   ], []);
-
-  const { isLoading, data, dataUpdatedAt } = useSuspenseQuery(ReleasesLatestQueryOptions());
 
   const [modifiedData, setModifiedData] = useState<Release[]>([]);
   const [settings, setSettings] = SettingsContext.use();
